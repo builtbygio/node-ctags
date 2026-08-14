@@ -18,10 +18,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/node-ctags.git"
+    "url": "https://github.com/builtbygio/node-ctags.git"
   },
   "bugs": {
-    "url": "https://github.com/atom/node-ctags/issues"
+    "url": "https://github.com/builtbygio/node-ctags/issues"
   },
   "homepage": "http://atom.github.io/node-ctags",
   "main": "./lib/ctags.js",
@@ -37,11 +37,14 @@
     "node-cpplint": "0.1.5"
   },
   "dependencies": {
-    "nan": "^2.14.0",
+    "nan": "2.28.0",
     "event-stream": "~3.1.0"
   },
   "scripts": {
     "prepublish": "grunt prepublish",
     "test": "grunt test"
+  },
+  "engines": {
+    "chevron": ">=1.0.0"
   }
 }

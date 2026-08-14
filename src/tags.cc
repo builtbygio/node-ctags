@@ -21,9 +21,14 @@ void Tags::Init(Local<Object> target) {
               newTemplate->GetFunction(context).ToLocalChecked());
 }
 
-NODE_MODULE(ctags, Tags::Init)
-
-NAN_METHOD(Tags::New) {
+static void ctags_chevron_register(
+    v8::Local<v8::Object> exports,
+    v8::Local<v8::Value> module,
+    v8::Local<v8::Context> context,
+    void* priv) {
+  Tags::Init(exports);
+}
+NODE_MODULE_CONTEXT_AWARE(ctags, ctags_chevron_register)NAN_METHOD(Tags::New) {
   Tags *tags = new Tags(Local<String>::Cast(info[0]));
   tags->Wrap(info.This());
   info.GetReturnValue().SetUndefined();
