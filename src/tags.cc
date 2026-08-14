@@ -28,7 +28,9 @@ static void ctags_chevron_register(
     void* priv) {
   Tags::Init(exports);
 }
-NODE_MODULE_CONTEXT_AWARE(ctags, ctags_chevron_register)NAN_METHOD(Tags::New) {
+NODE_MODULE_CONTEXT_AWARE(ctags, ctags_chevron_register)
+
+NAN_METHOD(Tags::New) {
   Tags *tags = new Tags(Local<String>::Cast(info[0]));
   tags->Wrap(info.This());
   info.GetReturnValue().SetUndefined();
